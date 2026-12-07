@@ -1,0 +1,8 @@
+# Structural numbers that are not results: years, release and license versions, the sealed protocol's fixed design values
+2025
+2.14
+3.0
+4.0
+1000
+500
+15

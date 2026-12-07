@@ -1,0 +1,207 @@
+{
+ "validator": "validate/validate_eval.py",
+ "inputs": {
+  "results/eval-1/trajectories.jsonl": "10813394ae78a654631f31cd55fe69d2752f20fd5fb31b2af3f69edf73703671",
+  "results/eval-1/progress.jsonl": "0f4300f22aa2c3540e218baec631909596d4c0e0213dc4573ccac221cc052e99",
+  "results/eval-1/analysis.json": "acea9bf370ab787bdba14a0aafa724c04183b2a2f236222c4b16b25da25ec4d9",
+  "results/eval-1/run.receipt.json.gz": "9269dc06d983e1892c8cbcc5138cafad6de8956b18f114b6bdf0e09c90fce80a",
+  "PROTOCOL.md": "37bf7571bec3acb4ce17621a02a6550fccfe01f55ba3ec43c57e44b1da9e2fa8"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "sha256 of ga_idt-ud-train.conllu equals PROTOCOL.md",
+   "ok": true,
+   "detail": "d1977d4e06adb87126a8cf8a787cc6bcc309cce8a5efb83ce200570f5a42c54a"
+  },
+  {
+   "name": "sha256 of ga_idt-ud-test.conllu equals PROTOCOL.md",
+   "ok": true,
+   "detail": "36cb1f6f3b09cab3141c6db7e924ef85a556bf30939dcdbb4df203f7c16e1ee3"
+  },
+  {
+   "name": "train_sentences equals 4005",
+   "ok": true,
+   "detail": "4005"
+  },
+  {
+   "name": "train_tokens equals 95881",
+   "ok": true,
+   "detail": "95881"
+  },
+  {
+   "name": "test_sentences equals 454",
+   "ok": true,
+   "detail": "454"
+  },
+  {
+   "name": "test_tokens equals 10109",
+   "ok": true,
+   "detail": "10109"
+  },
+  {
+   "name": "short_pool_tokens equals 11499",
+   "ok": true,
+   "detail": "11499"
+  },
+  {
+   "name": "run receipt: exit 0, not timed out, both input hashes recorded",
+   "ok": true,
+   "detail": "293.694 s"
+  },
+  {
+   "name": "row count 5 seeds x 4 arms x 9 rounds = 180",
+   "ok": true,
+   "detail": "180 rows"
+  },
+  {
+   "name": "rows cover each (seed, arm, round) exactly once",
+   "ok": true,
+   "detail": "180 distinct keys"
+  },
+  {
+   "name": "row order matches the runner loop (seed, then arm, then round)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "progress.jsonl rows match trajectory rows one to one",
+   "ok": true,
+   "detail": "180 progress rows"
+  },
+  {
+   "name": "F1 and accuracy values inside [0, 1]",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "round 0 initial set identical across the 4 arms within each seed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "initial set at least 1,000 tokens",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "each round adds at least 500 tokens and at least one sentence",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "primary_short_vs_random matches analysis.json",
+   "ok": true,
+   "detail": "mean 0.003907"
+  },
+  {
+   "name": "al_vs_random matches analysis.json",
+   "ok": true,
+   "detail": "mean 0.026565"
+  },
+  {
+   "name": "secondary_sentence_mean_al_vs_random matches analysis.json",
+   "ok": true,
+   "detail": "mean 0.034861"
+  },
+  {
+   "name": "secondary_novelty_vs_random matches analysis.json",
+   "ok": true,
+   "detail": "mean -0.010666"
+  },
+  {
+   "name": "mechanism lengths by seed match analysis.json (mean of rounds 0 to 7)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "mechanism lengths by arm match analysis.json",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "verdict recomputed from the sealed rule matches analysis.json",
+   "ok": true,
+   "detail": "inconclusive: precision floor not met"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap two rows",
+   "rejected": true,
+   "failed_checks": [
+    "row order matches the runner loop (seed, then arm, then round)",
+    "progress.jsonl rows match trajectory rows one to one"
+   ]
+  },
+  {
+   "name": "reorder: shuffle all rows",
+   "rejected": true,
+   "failed_checks": [
+    "row order matches the runner loop (seed, then arm, then round)",
+    "progress.jsonl rows match trajectory rows one to one"
+   ]
+  },
+  {
+   "name": "score change: +0.004 on one round-8 short F1",
+   "rejected": true,
+   "failed_checks": [
+    "primary_short_vs_random matches analysis.json"
+   ]
+  },
+  {
+   "name": "membership change: replace seed 104 random round 8 with a seed 103 row",
+   "rejected": true,
+   "failed_checks": [
+    "row order matches the runner loop (seed, then arm, then round)",
+    "progress.jsonl rows match trajectory rows one to one",
+    "each round adds at least 500 tokens and at least one sentence",
+    "primary_short_vs_random matches analysis.json",
+    "al_vs_random matches analysis.json",
+    "secondary_sentence_mean_al_vs_random matches analysis.json",
+    "secondary_novelty_vs_random matches analysis.json",
+    "verdict recomputed from the sealed rule matches analysis.json"
+   ]
+  },
+  {
+   "name": "label flip: swap al and random labels for seed 100 round 8",
+   "rejected": true,
+   "failed_checks": [
+    "row order matches the runner loop (seed, then arm, then round)",
+    "progress.jsonl rows match trajectory rows one to one",
+    "each round adds at least 500 tokens and at least one sentence",
+    "primary_short_vs_random matches analysis.json",
+    "al_vs_random matches analysis.json",
+    "secondary_sentence_mean_al_vs_random matches analysis.json",
+    "secondary_novelty_vs_random matches analysis.json",
+    "verdict recomputed from the sealed rule matches analysis.json"
+   ]
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": 0.14706027262462354,
+  "primary_endpoint_name": "S = mean(short - random) / mean(al - random), corpus weighted F1, round 8",
+  "short_minus_random_mean": 0.003906725611952844,
+  "short_minus_random_ci95": [
+   -0.002961147861418981,
+   0.01077459908532467
+  ],
+  "short_minus_random_half_width": 0.006867873473371825,
+  "al_minus_random_mean": 0.026565472389167243,
+  "al_minus_random_ci95": [
+   0.020309152367801224,
+   0.03282179241053326
+  ],
+  "seeds_agreeing_with_mean_sign": "4 of 5",
+  "verdict": "inconclusive: precision floor not met",
+  "mechanism_al_below_random_seeds": "5 of 5",
+  "mechanism_short_minus_al_tokens": 3.786284502837635,
+  "mechanism_reading": "untested",
+  "round8_mean_corpus_weighted_f1": {
+   "al": 0.8608167943057662,
+   "random": 0.8342513219165989,
+   "short": 0.8381580475285517,
+   "novelty": 0.8235850856478084
+  }
+ }
+}

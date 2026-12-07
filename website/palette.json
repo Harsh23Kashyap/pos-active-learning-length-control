@@ -1,0 +1,136 @@
+{
+ "pairs": [
+  {
+   "name": "light ink on bg",
+   "fg": "#1d1f2a",
+   "bg": "#f7f5f0",
+   "kind": "text"
+  },
+  {
+   "name": "light muted on bg",
+   "fg": "#4f5361",
+   "bg": "#f7f5f0",
+   "kind": "text"
+  },
+  {
+   "name": "light accent on bg",
+   "fg": "#242855",
+   "bg": "#f7f5f0",
+   "kind": "text"
+  },
+  {
+   "name": "light rust on bg",
+   "fg": "#9a3f12",
+   "bg": "#f7f5f0",
+   "kind": "text"
+  },
+  {
+   "name": "light grey on bg",
+   "fg": "#666b76",
+   "bg": "#f7f5f0",
+   "kind": "ui"
+  },
+  {
+   "name": "light ink on raised",
+   "fg": "#1d1f2a",
+   "bg": "#fffdf8",
+   "kind": "text"
+  },
+  {
+   "name": "light muted on raised",
+   "fg": "#4f5361",
+   "bg": "#fffdf8",
+   "kind": "text"
+  },
+  {
+   "name": "light accent on raised",
+   "fg": "#242855",
+   "bg": "#fffdf8",
+   "kind": "text"
+  },
+  {
+   "name": "light rust on raised",
+   "fg": "#9a3f12",
+   "bg": "#fffdf8",
+   "kind": "text"
+  },
+  {
+   "name": "light grey on raised",
+   "fg": "#666b76",
+   "bg": "#fffdf8",
+   "kind": "ui"
+  },
+  {
+   "name": "light button text on accent",
+   "fg": "#f7f5f0",
+   "bg": "#242855",
+   "kind": "text"
+  },
+  {
+   "name": "dark ink on bg",
+   "fg": "#ebe8e1",
+   "bg": "#15161d",
+   "kind": "text"
+  },
+  {
+   "name": "dark muted on bg",
+   "fg": "#b2b5bf",
+   "bg": "#15161d",
+   "kind": "text"
+  },
+  {
+   "name": "dark accent on bg",
+   "fg": "#b4baf2",
+   "bg": "#15161d",
+   "kind": "text"
+  },
+  {
+   "name": "dark rust on bg",
+   "fg": "#eba57a",
+   "bg": "#15161d",
+   "kind": "text"
+  },
+  {
+   "name": "dark grey on bg",
+   "fg": "#a3a8b2",
+   "bg": "#15161d",
+   "kind": "ui"
+  },
+  {
+   "name": "dark ink on raised",
+   "fg": "#ebe8e1",
+   "bg": "#1d1f28",
+   "kind": "text"
+  },
+  {
+   "name": "dark muted on raised",
+   "fg": "#b2b5bf",
+   "bg": "#1d1f28",
+   "kind": "text"
+  },
+  {
+   "name": "dark accent on raised",
+   "fg": "#b4baf2",
+   "bg": "#1d1f28",
+   "kind": "text"
+  },
+  {
+   "name": "dark rust on raised",
+   "fg": "#eba57a",
+   "bg": "#1d1f28",
+   "kind": "text"
+  },
+  {
+   "name": "dark grey on raised",
+   "fg": "#a3a8b2",
+   "bg": "#1d1f28",
+   "kind": "ui"
+  },
+  {
+   "name": "dark button text on accent",
+   "fg": "#15161d",
+   "bg": "#b4baf2",
+   "kind": "text"
+  }
+ ]
+}

@@ -1,0 +1,92 @@
+{
+ "paper": {
+  "title": "What data should I include in my POS tagging training set?",
+  "version": "Findings of EMNLP 2025, DOI 10.18653/v1/2025.findings-emnlp.448",
+  "url": "https://aclanthology.org/2025.findings-emnlp.448.pdf",
+  "pdf_sha256": "77af3a9392e48cb9c00235ce33d7c90b5bbb98d00ef3f335055028e49fdd7b11"
+ },
+ "depth": "express",
+ "sections_read": [
+  "Abstract",
+  "1 Introduction",
+  "2 Why POS Tagging?",
+  "3 Related Work",
+  "4.1 Training set construction",
+  "4.2 In-context learning (text and Table 1)",
+  "4.3 Active learning: Model, Statistical analysis, Irish walk-through",
+  "4.3.1 Overall results",
+  "5 Discussion & Future Directions",
+  "6 Limitations",
+  "Appendix C CRF Implementation",
+  "Appendix F growth curve fitting"
+ ],
+ "pages_total": 17,
+ "pages_read": 12,
+ "pages_skimmed": 5,
+ "pages_read_list": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  15,
+  16
+ ],
+ "pages_skimmed_list": [
+  11,
+  12,
+  13,
+  14,
+  17
+ ],
+ "figures_total": 7,
+ "figures_inspected": [
+  "Figure 1 (page 7, rendered as image)",
+  "Figure 2 (page 7, rendered as image)"
+ ],
+ "code": {
+  "repo": "https://github.com/ufcompling/unlabeled_pos",
+  "commit": "325bd0af8475c2e6ead27e836153132c9b480e9d",
+  "license": "none (no LICENSE file; private reading only)",
+  "files_read": [
+   {
+    "path": "scripts/crf_al.py",
+    "lines": 513
+   },
+   {
+    "path": "scripts/0.dataset.py",
+    "lines": 216
+   }
+  ]
+ },
+ "excluded": [
+  {
+   "path": "scripts/GPT-POS-tagging_modified.py",
+   "reason": "paid GPT-4.1-mini API, out of scope"
+  },
+  {
+   "path": "scripts/crf_random.py",
+   "reason": "not read beyond argument handling; random sampling sets are built in 0.dataset.py"
+  },
+  {
+   "path": "stats/",
+   "reason": "R brms growth-curve fits, not on the reproduced code path at express depth"
+  },
+  {
+   "path": "Figures 3 to 7",
+   "reason": "cross-treebank and per-tag results, not the reproduced Irish result; captions read as text only"
+  }
+ ],
+ "open_questions": [
+  "The code reports the mean over test sentences of per-sentence weighted F1 (precision_recall_fscore_support per sentence, then statistics.mean), while Section 4.2 describes a corpus-level weighted F1. Which one Figures 1 and 2 use is not stated.",
+  "crf_al.py writes 'N of training tokens' as len(train_tagset), the number of distinct tags, not tokens; the released file's Total column (for example 1007) appears to be the real token count, source not traced.",
+  "0.dataset.py calls random.shuffle and random.choices with no random.seed, so the 3 initial training sets cannot be regenerated exactly.",
+  "Released Irish rows carry Seed 'average'; whether that is a mean over the 3 initial sets is not stated.",
+  "Section 4.3 says the upper asymptote of 0.9527 is higher 'than that of the AL method (0.9469)'; Figure 2 shows the higher value is random sampling, so the 0.9527 belongs to random sampling."
+ ]
+}

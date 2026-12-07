@@ -1,0 +1,12 @@
+{
+ "source": "results/dev/baseline.jsonl, round 8, corpus weighted F1, 3 dev seeds",
+ "paired_sd_used": 0.0041,
+ "paired_sd_note": "largest paired SD among dev arm pairs (novelty minus random 0.0041; AL minus random 0.0028)",
+ "al_minus_random_dev_mean": 0.0298,
+ "al_minus_random_dev_t": 18.4,
+ "n_seeds": 5,
+ "ci95_half_width_n5": 0.0051,
+ "precision_floor": 0.006,
+ "share_of_gap_half_width_approx": 0.17,
+ "mde_n5_alpha05_power80": 0.0068
+}

@@ -1,0 +1,17 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["pos-length-prefs"],
+  "steps": [
+    {"name": "choose seed 102", "actions": [{"select": ["#seed", "102"]}], "expect": [{"text": ["#result caption", "Seed 102 after round 8"]}]},
+    {"name": "compare against unseen forms first", "actions": [{"select": ["#arm-b", "novelty"]}], "expect": [{"text": ["#result", "Unseen forms first"]}]},
+    {"name": "same strategy twice is prevented", "actions": [{"select": ["#arm-a", "novelty"]}], "expect": [{"text": ["#result", "Uncertainty \\(AL\\)|Random|Short random"]}]},
+    {"name": "open method", "actions": [{"click": "details summary"}], "expect": [{"visible": "details p"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "colorSchemes": ["dark"],
+  "export": {"trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "minTabStops": 6
+}

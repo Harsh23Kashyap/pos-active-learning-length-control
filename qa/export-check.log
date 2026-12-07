@@ -1,0 +1,4 @@
+$ python3 website/tools/check_export.py "qa/exports/irish-pos-seed-100-al-vs-random.json"
+exit 0
+export check PASS
+

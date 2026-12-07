@@ -1,0 +1,16 @@
+{
+ "ran": true,
+ "command": "cd ../../toolkit && python3 -m prt heavy -- ./environment/.venv/bin/python ./scripts/eval_with_receipt.py ./results/eval-1 (wraps the sealed scripts/run_eval.py results/eval-1 in one receipt); then environment/.venv/bin/python scripts/analyze.py results/eval-1",
+ "started": "2026-12-02T09:13:21+0530",
+ "finished": "2026-12-02T09:18:15+0530",
+ "exit_code": 0,
+ "runner_seconds": 293.694,
+ "outputs": [
+  "results/eval-1/trajectories.jsonl",
+  "results/eval-1/progress.jsonl",
+  "results/eval-1/run.receipt.json.gz",
+  "results/eval-1/analysis.json"
+ ],
+ "receipts": 1,
+ "primary_result": "inconclusive: precision floor not met (short minus random half width 0.0069 > 0.006); point estimate S = 0.147"
+}

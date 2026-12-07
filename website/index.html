@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Which Irish sentences to tag first: uncertainty sampling against sentence length</title>
+  <meta name="description" content="A reimplementation of uncertainty sampling for an Irish part-of-speech tagger, and a test of whether short sentences explain its gain.">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p class="kicker">Independent study of Liu, Jasbi, Grant, Sagae and Prud'hommeaux, Findings of EMNLP 2025</p>
+    <h1>Which Irish sentences should an annotator tag first?</h1>
+  </header>
+  <main id="main">
+    <section class="lead" aria-label="Question and first results">
+      <p class="question">A part-of-speech tagger needs sentences with a tag under every word, and each tag costs annotator time. The paper asks whether choosing the sentences the tagger is least sure about (uncertainty sampling, called AL here) beats picking them at random. We asked a narrower question on one treebank: is that gain just a taste for short sentences?</p>
+
+      <figure class="gloss" aria-label="One training sentence with its part-of-speech tags">
+        <ol class="strip">
+          <li><span class="w" lang="ga">Bhí</span><span class="t">VERB</span></li>
+          <li><span class="w" lang="ga">an</span><span class="t">DET</span></li>
+          <li><span class="w" lang="ga">fear</span><span class="t">NOUN</span></li>
+          <li><span class="w" lang="ga">ag</span><span class="t">ADP</span></li>
+          <li><span class="w" lang="ga">an</span><span class="t">DET</span></li>
+          <li><span class="w" lang="ga">doras</span><span class="t">NOUN</span></li>
+          <li><span class="w">.</span><span class="t">PUNCT</span></li>
+        </ol>
+        <figcaption>"The man was at the door." A real sentence from the UD_Irish-IDT training split (CC BY-SA 3.0) with its universal tags. Each word is one tag to write.</figcaption>
+      </figure>
+
+      <div class="firstfacts">
+        <div class="fact">
+          <h2 class="fact-h">Our reproduction: Irish test set, CRF tagger, about 5,000 labelled tokens</h2>
+          <p>AL beat random sampling by <strong>0.0266</strong> corpus weighted F1 (95% CI 0.0203 to 0.0328), ahead in 5 of 5 seeds, scored on all 454 test sentences. The paper's ordering held.</p>
+        </div>
+        <div class="fact">
+          <h2 class="fact-h">Our extension: random short sentences, same test set and budget</h2>
+          <p>Inconclusive. Short-sentence random sampling beat plain random by 0.0039 (95% CI -0.0030 to 0.0108, 4 of 5 seeds positive). The interval's half width, 0.0069, missed the 0.006 precision floor set before the run.</p>
+        </div>
+      </div>
+      <p><a class="action" href="#app-h">Compare the strategies on one seed</a></p>
+    </section>
+
+    <section aria-labelledby="paper-h">
+      <h2 id="paper-h">The paper: choosing training sentences for POS taggers</h2>
+      <p>Liu and colleagues study how to build a tagging training set when labels are scarce, as in language documentation. Their loop starts from about 1,000 randomly chosen tokens of tagged sentences, trains a CRF tagger, then adds about 500 more tokens per round. Uncertainty sampling adds the sentences whose predicted tags the model is least confident about; the control adds random sentences. They run this across many Universal Dependencies treebanks and also compare GPT-4.1-mini prompting.</p>
+      <p>For Irish, the authors' released results put the AL gain at about 5,000 tokens at 0.036 F1, a mean of per-sentence F1 scores.</p>
+    </section>
+
+    <section aria-labelledby="repro-h">
+      <h2 id="repro-h">Our reproduction: Irish test set, CRF tagger, about 5,000 labelled tokens</h2>
+      <p>We wrote the loop again from the paper's description, with the same CRF settings, on UD_Irish-IDT, 5 seeds, 8 rounds after the initial set. On the paper's own quantity, sentence-mean F1, AL minus random was 0.0349 (95% CI 0.0221 to 0.0477), against the released 0.036. On corpus weighted F1, the measure the paper's text describes, the gap was 0.0266 (95% CI 0.0203 to 0.0328), 5 of 5 seeds positive.</p>
+    </section>
+
+    <section aria-labelledby="ext-h">
+      <h2 id="ext-h">Our extension: random short sentences, same test set and budget</h2>
+      <p>AL tends to pick short sentences: in 5 of 5 seeds it added sentences of 13.7 tokens on average, against 23.4 for random. If length were the whole story, random sentences of 15 tokens or fewer should recover at least half the AL gain (share S of 0.5 or more).</p>
+      <p>Mean round-8 corpus weighted F1 over 5 seeds: AL 0.8608, random 0.8343, short 0.8382. Short minus random was 0.0039 (95% CI -0.0030 to 0.0108), so the verdict is inconclusive. The point estimate S = 0.147 is not a claim at this precision, and the 0.5 target was not reached.</p>
+      <p>The length explanation also stays untested: the short arm added sentences of 9.9 tokens on average, 3.8 tokens from AL's mean, and the sealed plan allowed at most 3. A fourth arm that labels unseen word forms first did worse than random by 0.0107 (95% CI -0.0227 to 0.0014); it was seen on dev before the seal, so it is descriptive only.</p>
+    </section>
+
+    <section class="app-section" aria-labelledby="app-h">
+      <h2 id="app-h" tabindex="-1">Application: compare strategies on one test seed</h2>
+      <p class="hint">Pick one of the 5 sealed test seeds and two strategies. The chart shows that seed's learning curves; the table compares the two after round 8. Export saves the comparison with the data hash, and a bundled checker recomputes it.</p>
+      <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+      <div id="error" hidden>
+        <p>The saved results could not be loaded. Check your connection and try again.</p>
+        <button id="retry" type="button">Retry</button>
+      </div>
+      <div id="app" hidden></div>
+    </section>
+
+    <details>
+      <summary>Method in plain terms</summary>
+      <p>Each seed fixes one random initial set of whole sentences reaching at least 1,000 tokens, shared by all arms. Each round adds whole sentences until at least 500 new tokens are in, retrains the CRF from scratch and scores the full test split. AL ranks pool sentences by the mean marginal probability of their predicted tags, lowest first. The random and short arms shuffle the pool; the short arm takes sentences of 15 tokens or fewer first.</p>
+    </details>
+    <details>
+      <summary>Checks on the run</summary>
+      <p>An independent validator passed 23 of 23 checks and rejected 5 of 5 corrupted copies of the results. A clean rerun matched 180 of 180 result rows with 0 field mismatches and a maximum round-8 F1 difference of 0.0.</p>
+    </details>
+    <details>
+      <summary>Limits and what was not run</summary>
+      <p>One treebank (Irish), one first-order CRF tagger, one budget point, 5 seeds. The paper's other 111 treebanks, its growth-curve fits and the GPT-4.1-mini comparison were not run. The length threshold came from the dev mean of AL's added sentences and was not tuned. Nothing here speaks to neural taggers or real annotation time per sentence.</p>
+    </details>
+    <details>
+      <summary>Sources and licenses</summary>
+      <ul>
+        <li>Paper: Liu, Jasbi, Grant, Sagae, Prud'hommeaux. "What data should I include in my POS tagging training set?" Findings of EMNLP 2025. <a href="https://aclanthology.org/2025.findings-emnlp.448/">ACL Anthology</a>.</li>
+        <li>Data: Universal Dependencies UD_Irish-IDT, release 2.14, CC BY-SA 3.0.</li>
+        <li>The authors' code has no license, so this study reimplements the method rather than copying it.</li>
+        <li>Design review method: unslop by Damir Sokolovsky, CC BY 4.0.</li>
+      </ul>
+    </details>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of "What data should I include in my POS tagging training set?"; not affiliated with or endorsed by its authors.</p>
+  </footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
