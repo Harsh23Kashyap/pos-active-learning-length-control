@@ -15,7 +15,7 @@
     <p class="kicker">Independent study of Liu, Jasbi, Grant, Sagae and Prud'hommeaux, Findings of EMNLP 2025</p>
     <h1>How much of active learning’s gain comes from choosing shorter Irish sentences?</h1>
   </header>
-  <main id="main">
+  <main id="main" tabindex="-1">
     <section class="lead" aria-label="Question and first results">
       <p class="question">A part-of-speech tagger needs sentences with a tag under every word, and each tag costs annotator time. The paper asks whether choosing the sentences the tagger is least sure about (uncertainty sampling, called AL here) beats picking them at random. We asked a narrower question on one treebank: is that gain just a taste for short sentences?</p>
 
@@ -64,7 +64,7 @@
     </section>
 
     <section class="app-section" aria-labelledby="app-h">
-      <h2 id="app-h" tabindex="-1">Application: compare strategies on one test seed</h2>
+      <h2 id="app-h" tabindex="-1">Compare labeling strategies on one test seed</h2>
       <p class="hint">Pick one of the 5 sealed test seeds and two strategies. The chart shows that seed's learning curves; the table compares the two after round 8. Export saves the comparison with the data hash, and a bundled checker recomputes it.</p>
       <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
       <div id="error" hidden>
@@ -75,7 +75,7 @@
     </section>
 
     <details>
-      <summary>Method in plain terms</summary>
+      <summary>How the short-sentence control was built</summary>
       <p>Each seed fixes one random initial set of whole sentences reaching at least 1,000 tokens, shared by all arms. Each round adds whole sentences until at least 500 new tokens are in, retrains the CRF from scratch and scores the full test split. AL ranks pool sentences by the mean marginal probability of their predicted tags, lowest first. The random and short arms shuffle the pool; the short arm takes sentences of 15 tokens or fewer first.</p>
     </details>
     <details>
