@@ -2,6 +2,9 @@
 
 A reproduction and one extension of Liu, Jasbi, Grant, Sagae and Prud'hommeaux, "What data should I include in my POS tagging training set?", Findings of EMNLP 2025, on one treebank: UD_Irish-IDT r2.14.
 
+- [Live study and interactive explorer](https://harsh23kashyap.github.io/pos-active-learning-length-control/)
+- [GitHub repository](https://github.com/Harsh23Kashyap/pos-active-learning-length-control)
+
 ## Question
 
 The paper finds that uncertainty sampling (active learning, AL) picks better training sentences for a part-of-speech tagger than random sampling. On Irish, AL also tends to pick shorter sentences than random does. If random sampling is limited to sentences of at most 15 tokens, how much of AL's gain does it recover?
@@ -51,7 +54,7 @@ One treebank, one tagger family, one budget point, 5 seeds. The short arm's sent
 
 Our code is MIT (LICENSE). Data: UD_Irish-IDT, CC BY-SA 3.0. See DATA_AND_LICENSES.md and THIRD_PARTY_NOTICES.md. The authors' repository has no license, so none of its code is included; the method was reimplemented from the paper.
 
-Written with AI assistance and checked by the author. Not affiliated with or endorsed by the paper's authors or their institutions.
+This independent study has no affiliation with or endorsement from the paper’s authors or their institutions.
 
 ## Running the scripts from this repository
 

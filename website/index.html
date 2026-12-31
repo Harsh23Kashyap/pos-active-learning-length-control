@@ -3,7 +3,6 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
   <meta name="color-scheme" content="light dark">
   <title>Which Irish sentences to tag first: uncertainty sampling against sentence length</title>
   <meta name="description" content="A reimplementation of uncertainty sampling for an Irish part-of-speech tagger, and a test of whether short sentences explain its gain.">
@@ -12,7 +11,7 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="masthead">
     <p class="kicker">Independent study of Liu, Jasbi, Grant, Sagae and Prud'hommeaux, Findings of EMNLP 2025</p>
-    <h1>Which Irish sentences should an annotator tag first?</h1>
+    <h1>How much of active learning’s gain comes from choosing shorter Irish sentences?</h1>
   </header>
   <main id="main">
     <section class="lead" aria-label="Question and first results">
@@ -67,7 +66,7 @@
       <p class="hint">Pick one of the 5 sealed test seeds and two strategies. The chart shows that seed's learning curves; the table compares the two after round 8. Export saves the comparison with the data hash, and a bundled checker recomputes it.</p>
       <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
       <div id="error" hidden>
-        <p>The saved results could not be loaded. Check your connection and try again.</p>
+        <p>The saved results could not load. Check your connection and try again.</p>
         <button id="retry" type="button">Retry</button>
       </div>
       <div id="app" hidden></div>
